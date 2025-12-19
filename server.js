@@ -422,14 +422,14 @@ app.post("/command", (req, res) => {
 
   console.log("🤖 Executing:", command);
 
-  // // 🔥 Execute EXACT command in background
-  // const child = spawn(command, {
-  //   shell: true,        // allows shell-built commands
-  //   detached: true,     // run in background
-  //   stdio: "ignore",    // no terminal output
-  // });
+  // 🔥 Execute EXACT command in background
+  const child = spawn(command, {
+    shell: true,        // allows shell-built commands
+    detached: true,     // run in background
+    stdio: "ignore",    // no terminal output
+  });
 
-  // child.unref(); // allow process to continue after request ends
+  child.unref(); // allow process to continue after request ends
 
   res.json({ status: "ok", executed: command });
 });
